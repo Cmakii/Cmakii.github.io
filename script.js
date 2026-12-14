@@ -86,13 +86,15 @@
   author    = {Kreisler, Gilberto and Linares, Luis Carlos and Palomino, Daniel and Zatt, Bruno and Fiandrotti, Attilio and Corr{\\^e}a, Guilherme},
   booktitle = {2026 IEEE 17th Latin America Symposium on Circuits and Systems (LASCAS)},
   pages     = {1--5},
-  year      = {2026}
+  year      = {2026},
+  doi       = {10.1109/LASCAS67804.2026.11457115}
 }`,
     cfstif: `@inproceedings{linares2025cfstif,
   title     = {Evaluation of Coarse-to-Fine Spatio-Temporal Information Fusion ({CF-STIF}) Network},
   author    = {Linares, Luis Carlos Rodrigues and Kreisler, Gilberto and Palomino, Daniel and Corr{\\^e}a, Guilherme and Zatt, Bruno},
   booktitle = {2025 IEEE 16th Latin American Symposium on Circuits and Systems (LASCAS)},
-  year      = {2025}
+  year      = {2025},
+  doi       = {10.1109/LASCAS64004.2025.10966353}
 }`
   };
 
@@ -108,7 +110,7 @@
       nav_skills: 'Skills',
       nav_contact: 'Contact',
       hero_role: 'Control & Automation Engineering (UFPel) · ML Researcher at ViTech (CNPq) · Software Development Intern at Contronic',
-      hero_desc: 'I design and compress deep neural networks for real-time <mark class="editorial-hl">Video Quality Enhancement (VQE)</mark>, turning heavy vision architectures into hardware-friendly, energy-efficient models.',
+      hero_desc: 'I design and compress deep neural networks for <mark class="editorial-hl">computer vision and video processing</mark>, turning heavy architectures into lightweight, hardware-friendly, energy-efficient models for real-time deployment.',
       hero_availability: 'Currently available for Machine Learning, Computer Vision, and Software Engineering roles.',
       hero_cta_projects: 'Explore Projects',
       hero_cta_papers: '4 Publications',
@@ -177,7 +179,7 @@
       nav_skills: 'Habilidades',
       nav_contact: 'Contato',
       hero_role: 'Engenharia de Controle e Automação (UFPel) · Pesquisador de IA no ViTech (CNPq) · Estagiário de Desenvolvimento na Contronic',
-      hero_desc: 'Projeto e comprimo redes neurais profundas para <mark class="editorial-hl">Aprimoramento de Qualidade de Vídeo (VQE)</mark> em tempo real, transformando arquiteturas pesadas em modelos eficientes e sustentáveis.',
+      hero_desc: 'Projeto e comprimo redes neurais profundas para <mark class="editorial-hl">visão computacional e processamento de vídeo</mark>, transformando arquiteturas pesadas em modelos leves, eficientes em energia e prontos para execução em tempo real.',
       hero_availability: 'Atualmente aberto a oportunidades em Machine Learning, Visão Computacional e Engenharia de Software.',
       hero_cta_projects: 'Explorar Projetos',
       hero_cta_papers: '4 Publicações',
