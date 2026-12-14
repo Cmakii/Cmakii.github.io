@@ -1,11 +1,13 @@
 (() => {
-  // ==========
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouchDevice = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+  // ==========================================================================
   // Published Benchmark Data (SBCCI 2026 & IEEE ICECS 2026)
-  // ==========
+  // ==========================================================================
   const BENCHMARKS = {
     fps: {
       unit: 'FPS',
-      max: 365,
       summary: {
         en: 'NVIDIA RTX A6000 throughput: +65.8% avg FPS (L1-STDF) and +64.1% avg FPS (TE-STDF).',
         pt: 'Throughput na NVIDIA RTX A6000: +65,8% FPS médio (L1-STDF) e +64,1% FPS médio (TE-STDF).'
@@ -20,7 +22,6 @@
     },
     energy: {
       unit: 'J/frame',
-      max: 55,
       summary: {
         en: 'Lower is better · NVML telemetry: -40.7% avg energy/frame (L1-STDF) and -39.0% (TE-STDF).',
         pt: 'Menor é melhor · Telemetria NVML: -40,7% energia média/quadro (L1-STDF) e -39,0% (TE-STDF).'
@@ -35,7 +36,6 @@
     },
     gflops: {
       unit: 'GFLOPs',
-      max: 2150,
       summary: {
         en: 'Lower is better · Consistent -66.4% GFLOPs and -68.27% parameters (0.3645M → 0.1157M).',
         pt: 'Menor é melhor · Redução constante de -66,4% em GFLOPs e -68,27% em parâmetros (0,3645M → 0,1157M).'
@@ -50,7 +50,6 @@
     },
     psnr: {
       unit: 'dB',
-      max: 1.0,
       summary: {
         en: 'Higher is better · Avg ΔPSNR over HEVC QP37: +0.776 dB (STDF), +0.716 dB (TE-STDF), +0.676 dB (L1-STDF).',
         pt: 'Maior é melhor · ΔPSNR médio sobre HEVC QP37: +0,776 dB (STDF), +0,716 dB (TE-STDF), +0,676 dB (L1-STDF).'
@@ -65,9 +64,9 @@
     }
   };
 
-  // ==========
+  // ==========================================================================
   // BibTeX Database
-  // ==========
+  // ==========================================================================
   const BIBTEX = {
     testdf: `@inproceedings{linares2026testdf,
   title     = {{TE-STDF}: Gradient-Guided Structural Pruning for Lightweight Video Enhancement},
@@ -97,9 +96,9 @@
 }`
   };
 
-  // ==========
-  // Bilingual Dictionary (EN / PT-BR)
-  // ==========
+  // ==========================================================================
+  // Bilingual Dictionary (EN / PT-BR) — Edit texts here!
+  // ==========================================================================
   const I18N = {
     en: {
       nav_lab: 'Visual Lab',
@@ -108,38 +107,38 @@
       nav_experience: 'Experience',
       nav_skills: 'Skills',
       nav_contact: 'Contact',
-      hero_status: 'Open to Machine Learning, Computer Vision & Software Engineering roles',
-      hero_subtitle: 'Control & Automation Engineering (UFPel) · ML Researcher @ ViTech (CNPq) · Software Development Intern @ Contronic',
-      hero_desc: 'I design and compress deep neural networks for real-time <strong>Video Quality Enhancement (VQE)</strong>, turning heavy vision architectures into hardware-friendly, energy-efficient models.',
+      hero_role: 'Control & Automation Engineering (UFPel) · ML Researcher at ViTech (CNPq) · Software Development Intern at Contronic',
+      hero_desc: 'I design and compress deep neural networks for real-time <mark class="editorial-hl">Video Quality Enhancement (VQE)</mark>, turning heavy vision architectures into hardware-friendly, energy-efficient models.',
+      hero_availability: 'Currently available for Machine Learning, Computer Vision, and Software Engineering roles.',
       hero_cta_projects: 'Explore Projects',
-      hero_cta_papers: 'View 4 Publications',
-      metric_papers: 'International IEEE / SBC Papers',
-      metric_params: 'Parameters Pruned (STDF)',
-      metric_fps: 'Real RTX A6000 FPS Gain',
-      metric_energy: 'Energy Saved per Frame',
-      lab_eyebrow: 'Interactive Research Demo',
-      lab_title: 'Visual Quality & Hardware Benchmark Lab',
-      lab_lead: 'Inspect real frame crops from our published papers on MFQEv2 (HEVC QP37) and explore NVIDIA RTX A6000 telemetry across resolutions.',
-      slider_title: 'Before / After Artifact Removal',
-      slider_sub: 'Drag the handle to compare HEVC QP37 input against our pruned models.',
+      hero_cta_papers: '4 Publications',
+      stage_caption: 'Dense structured channel pruning preserving U-Net skip connections and deformable offset geometry.',
+      metric_papers: 'IEEE / SBC Papers',
+      metric_params: 'Params Pruned',
+      metric_fps: 'Avg FPS Gain',
+      metric_energy: 'Energy / Frame',
+      lab_title: 'Visual Quality & Hardware Lab',
+      lab_lead: 'Inspect real frame crops from our published papers on MFQEv2 (HEVC QP37) and explore live-animated NVIDIA RTX A6000 telemetry across five resolutions.',
+      slider_title: 'Artifact Removal Inspector',
+      slider_sub: 'Drag across the frame to compare HEVC QP37 input against our pruned models.',
       bench_title: 'RTX A6000 Telemetry & Quality',
       bench_sub: 'Published results comparing Original STDF, L1-STDF, and TE-STDF.',
       tab_energy: 'Energy (J)',
-      proj_eyebrow: 'Engineering & Research Work',
-      proj_title: 'Featured Projects',
+      proj_title: 'Selected Projects',
+      proj_lead: 'Open-source PyTorch implementations, hardware telemetry tooling, and model compression studies backed by peer-reviewed results.',
       proj_te_desc: 'First-order Taylor-expansion importance estimation (|w · ∇L|) for structural pruning of Spatio-Temporal Deformable Fusion networks. Preserves dense weight matrices, U-Net skip symmetry, and deformable offset geometry without test-set leakage.',
       proj_l1_desc: 'Hardware-friendly structured L1-norm filter pruning applied across both STDF and Quality Enhancement modules. Eliminates entire convolutional filters so theoretical FLOPs reductions translate directly into real-time speedup and energy savings.',
       proj_nvml_title: 'GPU Hardware Telemetry & Inference Profiling',
-      proj_nvml_desc: 'Automated NVIDIA NVML benchmarking suite built to isolate system I/O overhead via direct VRAM injection and strict CPU-GPU synchronization. Monitors real-time FPS, Joules per frame, SM clock, and power draw to diagnose GPU starvation and memory fragmentation.',
+      proj_nvml_desc: 'Automated NVIDIA NVML benchmarking suite isolating system I/O overhead via direct VRAM injection and strict CPU-GPU synchronization. Tracks real-time FPS, Joules per frame, SM clock, and power draw to expose GPU starvation and memory fragmentation.',
       proj_lc_title: 'LC-STDF & Interactive Benchmark Analytics',
-      proj_lc_desc: 'Explored semi-structured Filter-in-Filter (stripe-wise) pruning with a two-stage Bayesian Optimization + Binary Search pipeline for sparsity hyperparameter selection, paired with interactive Power BI dashboards to compare physical throughput and video fidelity.',
-      pub_eyebrow: 'Peer-Reviewed Research',
+      proj_lc_desc: 'Investigated semi-structured Filter-in-Filter (stripe-wise) pruning with a two-stage Bayesian Optimization and Binary Search pipeline for sparsity selection, paired with interactive Power BI dashboards comparing physical throughput and visual fidelity.',
+      pull_quote: '“Theoretical GFLOPs reductions only matter when dense channel geometry translates into measurable GPU throughput and lower Joules per frame.”',
+      pull_quote_src: 'Core thesis across L1-STDF (SBCCI 2026) & TE-STDF (IEEE ICECS 2026)',
       pub_title: 'Publications',
-      pub_lead: '4 international conference papers published at IEEE and SBC venues (3 as first author), developed at ViTech (UFPel) in collaboration with EIDOS Lab (University of Turin).',
+      pub_lead: '4 peer-reviewed international conference papers at IEEE and SBC venues (3 as first author), developed at ViTech (UFPel) in collaboration with EIDOS Lab (University of Turin).',
       first_author: 'First Author',
       co_author: 'Co-Author',
-      copy_bib: 'Copy BibTeX',
-      exp_eyebrow: 'Background',
+      copy_bib: 'BibTeX',
       exp_title: 'Experience & Education',
       exp_contronic_role: 'Software Development Intern',
       exp_contronic_date: 'Aug 2026 – Present',
@@ -153,10 +152,9 @@
       edu_degree: 'B.S. in Control and Automation Engineering',
       edu_gpa: '<strong>GPA:</strong> 8.4 / 10.0 · Scientific Initiation Scholarship supported by CNPq.',
       edu_extra: 'Complementary coursework in Intellectual Property for Tech-Based Businesses (INPI, 107h) and Signal Processing / AI research seminars.',
-      skills_eyebrow: 'Capabilities',
       skills_title: 'Technical Skills & Languages',
-      skill_cat_ai: 'Deep Learning & Computer Vision',
-      skill_cat_opt: 'Model Compression & GPU Systems',
+      skill_cat_ai: 'Deep Learning & Vision',
+      skill_cat_opt: 'Compression & GPU Systems',
       skill_cat_sw: 'Programming & Tools',
       skill_cat_lang: 'Languages',
       lang_pt: 'Portuguese',
@@ -165,11 +163,10 @@
       lvl_native: 'Native',
       lvl_fluent: 'Advanced / Fluent',
       lvl_inter: 'Intermediate',
-      contact_eyebrow: 'Get in Touch',
       contact_title: "Let's build efficient AI & software together",
-      contact_desc: 'Currently seeking opportunities in Machine Learning Engineering, Computer Vision, Video Processing, and Software Development. Feel free to reach out via email or LinkedIn.',
+      contact_desc: 'Open to opportunities in Machine Learning Engineering, Computer Vision, Video Processing, and Software Development. Reach out directly by email or LinkedIn.',
       copy_email: 'Copy Email',
-      toast_bib: 'BibTeX copied to clipboard!',
+      toast_bib: 'BibTeX copied to clipboard',
       toast_email: 'Email copied: lcrlinares@gmail.com'
     },
     pt: {
@@ -179,38 +176,38 @@
       nav_experience: 'Experiência',
       nav_skills: 'Habilidades',
       nav_contact: 'Contato',
-      hero_status: 'Aberto a oportunidades em Machine Learning, Visão Computacional e Engenharia de Software',
-      hero_subtitle: 'Engenharia de Controle e Automação (UFPel) · Pesquisador de IA @ ViTech (CNPq) · Estagiário de Desenvolvimento @ Contronic',
-      hero_desc: 'Projeto e comprimo redes neurais profundas para <strong>Aprimoramento de Qualidade de Vídeo (VQE)</strong> em tempo real, transformando arquiteturas pesadas em modelos eficientes e sustentáveis.',
-      hero_cta_projects: 'Ver Projetos',
-      hero_cta_papers: 'Ver 4 Publicações',
-      metric_papers: 'Artigos Internacionais IEEE / SBC',
-      metric_params: 'Parâmetros Podados (STDF)',
-      metric_fps: 'Ganho Real de FPS (RTX A6000)',
-      metric_energy: 'Economia de Energia por Quadro',
-      lab_eyebrow: 'Demonstração Interativa',
-      lab_title: 'Laboratório Visual & Benchmarks em Hardware',
-      lab_lead: 'Compare os recortes reais dos artigos no dataset MFQEv2 (HEVC QP37) e explore a telemetria coletada na GPU NVIDIA RTX A6000.',
-      slider_title: 'Antes / Depois — Remoção de Artefatos',
-      slider_sub: 'Arraste o controle para comparar o vídeo HEVC QP37 com nossos modelos podados.',
+      hero_role: 'Engenharia de Controle e Automação (UFPel) · Pesquisador de IA no ViTech (CNPq) · Estagiário de Desenvolvimento na Contronic',
+      hero_desc: 'Projeto e comprimo redes neurais profundas para <mark class="editorial-hl">Aprimoramento de Qualidade de Vídeo (VQE)</mark> em tempo real, transformando arquiteturas pesadas em modelos eficientes e sustentáveis.',
+      hero_availability: 'Atualmente aberto a oportunidades em Machine Learning, Visão Computacional e Engenharia de Software.',
+      hero_cta_projects: 'Explorar Projetos',
+      hero_cta_papers: '4 Publicações',
+      stage_caption: 'Poda estruturada densa preservando skip connections da U-Net e geometria dos offsets deformáveis.',
+      metric_papers: 'Artigos IEEE / SBC',
+      metric_params: 'Parâmetros Podados',
+      metric_fps: 'Ganho Médio FPS',
+      metric_energy: 'Energia / Quadro',
+      lab_title: 'Laboratório Visual & Benchmarks',
+      lab_lead: 'Inspecione recortes reais dos artigos publicados no dataset MFQEv2 (HEVC QP37) e explore a telemetria animada na NVIDIA RTX A6000 em cinco resoluções.',
+      slider_title: 'Inspetor de Remoção de Artefatos',
+      slider_sub: 'Arraste sobre o quadro para comparar o vídeo HEVC QP37 com nossos modelos podados.',
       bench_title: 'Telemetria RTX A6000 & Qualidade',
       bench_sub: 'Resultados publicados comparando STDF Original, L1-STDF e TE-STDF.',
       tab_energy: 'Energia (J)',
-      proj_eyebrow: 'Pesquisa & Engenharia',
       proj_title: 'Projetos em Destaque',
+      proj_lead: 'Implementações open-source em PyTorch, ferramentas de telemetria em hardware e estudos de compressão de modelos com validação científica.',
       proj_te_desc: 'Estimação de importância por série de Taylor de primeira ordem (|w · ∇L|) para poda estruturada em redes STDF. Preserva matrizes densas, simetria de skip connections na U-Net e geometria da convolução deformável sem vazamento de dados.',
       proj_l1_desc: 'Poda estruturada baseada em Norma-L1 aplicada nos módulos STDF e Quality Enhancement. Remove filtros inteiros para que a redução teórica em GFLOPs se converta diretamente em ganho real de FPS e economia de energia.',
       proj_nvml_title: 'Telemetria de Hardware & Profiling de Inferência em GPU',
-      proj_nvml_desc: 'Suíte automatizada de benchmarking com NVIDIA NVML usando injeção direta na VRAM e sincronização estrita CPU-GPU. Monitora FPS real, Joules por quadro, clock SM e potência para mapear gargalos como GPU starvation e fragmentação de memória.',
+      proj_nvml_desc: 'Suíte automatizada de benchmarking com NVIDIA NVML usando injeção direta na VRAM e sincronização estrita CPU-GPU. Monitora FPS real, Joules por quadro, clock SM e potência para expor gargalos como GPU starvation e fragmentação de memória.',
       proj_lc_title: 'LC-STDF & Analytics Interativo de Benchmarks',
       proj_lc_desc: 'Investigação de poda semiestruturada Filter-in-Filter (stripe-wise) com otimização em dois estágios (Otimização Bayesiana + Busca Binária) para seleção de esparsidade, acompanhada de dashboards interativos no Power BI.',
-      pub_eyebrow: 'Produção Científica',
+      pull_quote: '“Reduções teóricas de GFLOPs só importam quando a geometria densa se converte em throughput real na GPU e menos Joules por quadro.”',
+      pull_quote_src: 'Tese central em L1-STDF (SBCCI 2026) & TE-STDF (IEEE ICECS 2026)',
       pub_title: 'Publicações',
-      pub_lead: '4 artigos em conferências internacionais IEEE e SBC (3 como primeiro autor), desenvolvidos no ViTech (UFPel) em colaboração com o EIDOS Lab (Universidade de Turim).',
+      pub_lead: '4 artigos revisados por pares em conferências internacionais IEEE e SBC (3 como primeiro autor), desenvolvidos no ViTech (UFPel) em colaboração com o EIDOS Lab (Universidade de Turim).',
       first_author: 'Primeiro Autor',
       co_author: 'Coautor',
-      copy_bib: 'Copiar BibTeX',
-      exp_eyebrow: 'Trajetória',
+      copy_bib: 'BibTeX',
       exp_title: 'Experiência & Formação',
       exp_contronic_role: 'Estagiário de Desenvolvimento de Software',
       exp_contronic_date: 'Ago 2026 – Presente',
@@ -224,10 +221,9 @@
       edu_degree: 'Bacharelado em Engenharia de Controle e Automação',
       edu_gpa: '<strong>Coeficiente de Rendimento:</strong> 8,4 / 10,0 · Bolsista de Iniciação Científica pelo CNPq.',
       edu_extra: 'Formação complementar em Propriedade Intelectual para Negócios de Base Tecnológica (INPI, 107h) e seminários em Processamento de Sinais e IA.',
-      skills_eyebrow: 'Competências',
       skills_title: 'Habilidades Técnicas & Idiomas',
-      skill_cat_ai: 'Deep Learning & Visão Computacional',
-      skill_cat_opt: 'Compressão de Modelos & Sistemas GPU',
+      skill_cat_ai: 'Deep Learning & Visão',
+      skill_cat_opt: 'Compressão & Sistemas GPU',
       skill_cat_sw: 'Programação & Ferramentas',
       skill_cat_lang: 'Idiomas',
       lang_pt: 'Português',
@@ -236,11 +232,10 @@
       lvl_native: 'Nativo',
       lvl_fluent: 'Avançado / Fluente',
       lvl_inter: 'Intermediário',
-      contact_eyebrow: 'Contato',
       contact_title: 'Vamos construir IA eficiente e software de impacto',
-      contact_desc: 'Atualmente em busca de oportunidades em Engenharia de Machine Learning, Visão Computacional, Processamento de Vídeo e Desenvolvimento de Software. Fique à vontade para entrar em contato por e-mail ou LinkedIn.',
+      contact_desc: 'Aberto a oportunidades em Engenharia de Machine Learning, Visão Computacional, Processamento de Vídeo e Desenvolvimento de Software. Entre em contato diretamente por e-mail ou LinkedIn.',
       copy_email: 'Copiar E-mail',
-      toast_bib: 'BibTeX copiado!',
+      toast_bib: 'BibTeX copiado',
       toast_email: 'E-mail copiado: lcrlinares@gmail.com'
     }
   };
@@ -248,21 +243,21 @@
   let currentLang = localStorage.getItem('lang') || 'en';
   let currentMetric = 'fps';
 
-  // ==========
-  // Toast helper
-  // ==========
+  // ==========================================================================
+  // Toast Notification
+  // ==========================================================================
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
   function showToast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
   }
 
-  // ==========
-  // Theme Toggle
-  // ==========
+  // ==========================================================================
+  // Theme Toggle (with Smooth Icon Morph)
+  // ==========================================================================
   const savedTheme = localStorage.getItem('theme') || 'dark';
   document.documentElement.setAttribute('data-theme', savedTheme);
   document.getElementById('themeToggle').addEventListener('click', () => {
@@ -271,9 +266,9 @@
     localStorage.setItem('theme', next);
   });
 
-  // ==========
+  // ==========================================================================
   // Language Toggle
-  // ==========
+  // ==========================================================================
   const langToggle = document.getElementById('langToggle');
   function applyLanguage(lang) {
     currentLang = lang;
@@ -290,28 +285,137 @@
       ? '<span class="lang-active">EN</span><span class="sep">/</span><span>PT</span>'
       : '<span>EN</span><span class="sep">/</span><span class="lang-active">PT</span>';
 
-    renderBenchmarkChart(currentMetric);
-    updateSliderImages();
+    renderBenchmarkChart(currentMetric, false);
+    updateSliderCaption();
   }
 
   langToggle.addEventListener('click', () => {
     applyLanguage(currentLang === 'en' ? 'pt' : 'en');
   });
 
-  // ==========
-  // Mobile Nav
-  // ==========
+  // ==========================================================================
+  // Mobile Navigation
+  // ==========================================================================
   const navLinks = document.getElementById('navLinks');
-  document.getElementById('menuToggle').addEventListener('click', () => {
-    navLinks.classList.toggle('open');
+  const menuToggle = document.getElementById('menuToggle');
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
   });
   navLinks.querySelectorAll('a').forEach((a) => {
-    a.addEventListener('click', () => navLinks.classList.remove('open'));
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
   });
 
-  // ==========
-  // Interactive Before/After Visual Slider
-  // ==========
+  // ==========================================================================
+  // 3D Hero Cursor Parallax + Subtle Project Card Tilt (60 FPS rAF)
+  // ==========================================================================
+  if (!prefersReducedMotion && !isTouchDevice) {
+    const heroSection = document.querySelector('.hero');
+    const heroCard = document.getElementById('heroParallax');
+    if (heroSection && heroCard) {
+      let targetX = 0, targetY = 0;
+      let currX = 0, currY = 0;
+      let rafId = null;
+
+      function animateHeroParallax() {
+        currX += (targetX - currX) * 0.1;
+        currY += (targetY - currY) * 0.1;
+        heroCard.style.transform = `rotateX(${currY.toFixed(3)}deg) rotateY(${currX.toFixed(3)}deg)`;
+
+        if (Math.abs(targetX - currX) > 0.01 || Math.abs(targetY - currY) > 0.01) {
+          rafId = requestAnimationFrame(animateHeroParallax);
+        } else {
+          rafId = null;
+        }
+      }
+
+      heroSection.addEventListener('pointermove', (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        targetX = nx * 11;
+        targetY = -ny * 9;
+        if (!rafId) rafId = requestAnimationFrame(animateHeroParallax);
+      });
+
+      heroSection.addEventListener('pointerleave', () => {
+        targetX = 0;
+        targetY = 0;
+        if (!rafId) rafId = requestAnimationFrame(animateHeroParallax);
+      });
+    }
+
+    // Subtle magnetic 3D tilt on project cards
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-ny * 4.5).toFixed(2)}deg) rotateY(${(nx * 5).toFixed(2)}deg) translate3d(0, -3px, 0)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  // ==========================================================================
+  // Number Pop-In (Ease-Out Count-Up on Hero Metrics)
+  // ==========================================================================
+  function animateNumber(el, target, decimals, prefix = '', suffix = '', duration = 850) {
+    if (prefersReducedMotion) {
+      el.textContent = `${prefix}${target.toFixed(decimals)}${suffix}`;
+      return;
+    }
+    const start = performance.now();
+    function tick(now) {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = target * eased;
+      el.textContent = `${prefix}${val.toFixed(decimals)}${suffix}`;
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = `${prefix}${target.toFixed(decimals)}${suffix}`;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  setTimeout(() => {
+    document.querySelectorAll('.stat-num[data-count]').forEach((el) => {
+      const target = parseFloat(el.dataset.count);
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      animateNumber(el, target, decimals, prefix, suffix, 900);
+    });
+  }, prefersReducedMotion ? 0 : 760);
+
+  // ==========================================================================
+  // Group Scroll Reveal (Fade Overlapping Elements as One Group)
+  // ==========================================================================
+  const revealGroups = document.querySelectorAll('.reveal-group');
+  if ('IntersectionObserver' in window && !prefersReducedMotion) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          if (entry.target.contains(document.getElementById('benchChart'))) {
+            triggerBarDraw();
+          }
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealGroups.forEach((g) => observer.observe(g));
+  } else {
+    revealGroups.forEach((g) => g.classList.add('is-visible'));
+  }
+
+  // ==========================================================================
+  // Interactive Before/After Visual Slider + Skeleton Reveal
+  // ==========================================================================
   const stage = document.getElementById('compareStage');
   const beforeWrap = document.getElementById('beforeWrap');
   const divider = document.getElementById('compareDivider');
@@ -353,20 +457,42 @@
     stage.setAttribute('aria-valuenow', Math.round(sliderPct));
   }
 
+  function updateSliderCaption() {
+    const model = modelSelect.value;
+    afterLabel.textContent = MODEL_META[model].label;
+    sliderCaption.textContent = MODEL_META[model][currentLang];
+  }
+
+  function loadImagePair(beforeSrc, afterSrc) {
+    stage.classList.add('is-loading');
+    const p1 = new Promise((res) => {
+      const i = new Image();
+      i.onload = i.onerror = res;
+      i.src = beforeSrc;
+    });
+    const p2 = new Promise((res) => {
+      const i = new Image();
+      i.onload = i.onerror = res;
+      i.src = afterSrc;
+    });
+    Promise.all([p1, p2]).then(() => {
+      imgBefore.src = beforeSrc;
+      imgAfter.src = afterSrc;
+      requestAnimationFrame(() => stage.classList.remove('is-loading'));
+    });
+  }
+
   function updateSliderImages() {
     const seq = seqSelect.value;
     const model = modelSelect.value;
-    imgBefore.src = `assets/crops/${seq}_HEVC.png`;
-    imgAfter.src = `assets/crops/${seq}_${model}.png`;
-    afterLabel.textContent = MODEL_META[model].label;
-    sliderCaption.textContent = MODEL_META[model][currentLang];
+    updateSliderCaption();
+    loadImagePair(`assets/crops/${seq}_HEVC.png`, `assets/crops/${seq}_${model}.png`);
   }
 
   let isDragging = false;
   function handlePointer(clientX) {
     const rect = stage.getBoundingClientRect();
-    const pct = ((clientX - rect.left) / rect.width) * 100;
-    setSliderPosition(pct);
+    setSliderPosition(((clientX - rect.left) / rect.width) * 100);
   }
 
   stage.addEventListener('pointerdown', (e) => {
@@ -387,9 +513,9 @@
   seqSelect.addEventListener('change', updateSliderImages);
   modelSelect.addEventListener('change', updateSliderImages);
 
-  // ==========
-  // Interactive Benchmark Chart
-  // ==========
+  // ==========================================================================
+  // Animated Telemetry Benchmark Chart (GPU scaleX + Live Number Pop-In)
+  // ==========================================================================
   const chartEl = document.getElementById('benchChart');
   const benchSummary = document.getElementById('benchSummary');
 
@@ -399,7 +525,16 @@
     return val.toFixed(2);
   }
 
-  function renderBenchmarkChart(metric) {
+  function triggerBarDraw() {
+    requestAnimationFrame(() => {
+      chartEl.querySelectorAll('.bar-fill').forEach((bar, idx) => {
+        bar.style.transitionDelay = `${Math.min(idx * 24, 240)}ms`;
+        bar.classList.add('is-drawn');
+      });
+    });
+  }
+
+  function renderBenchmarkChart(metric, animate = true) {
     currentMetric = metric;
     const data = BENCHMARKS[metric];
     benchSummary.textContent = data.summary[currentLang];
@@ -409,41 +544,58 @@
       const wOrig = Math.max(6, (row.orig / rowMax) * 100);
       const wL1 = Math.max(6, (row.l1 / rowMax) * 100);
       const wTe = Math.max(6, (row.te / rowMax) * 100);
+      const drawnClass = animate ? '' : 'is-drawn';
       return `
         <div class="bar-group">
           <div class="bar-group-head">
-            <span class="bar-res">${row.res}</span>
-            <span class="bar-delta">${row.delta}</span>
+            <span class="bar-res mono">${row.res}</span>
+            <span class="bar-delta mono">${row.delta}</span>
           </div>
           <div class="bar-row">
-            <div class="bar-track"><div class="bar-fill fill-orig" style="width:${wOrig}%"></div></div>
-            <span class="bar-val">${formatVal(row.orig, metric)}</span>
+            <div class="bar-track"><div class="bar-fill fill-orig ${drawnClass}" style="width:${wOrig}%"></div></div>
+            <span class="bar-val mono" data-val="${row.orig}">${formatVal(row.orig, metric)}</span>
           </div>
           <div class="bar-row">
-            <div class="bar-track"><div class="bar-fill fill-l1" style="width:${wL1}%"></div></div>
-            <span class="bar-val">${formatVal(row.l1, metric)}</span>
+            <div class="bar-track"><div class="bar-fill fill-l1 ${drawnClass}" style="width:${wL1}%"></div></div>
+            <span class="bar-val mono" data-val="${row.l1}">${formatVal(row.l1, metric)}</span>
           </div>
           <div class="bar-row">
-            <div class="bar-track"><div class="bar-fill fill-te" style="width:${wTe}%"></div></div>
-            <span class="bar-val">${formatVal(row.te, metric)}</span>
+            <div class="bar-track"><div class="bar-fill fill-te ${drawnClass}" style="width:${wTe}%"></div></div>
+            <span class="bar-val mono" data-val="${row.te}">${formatVal(row.te, metric)}</span>
           </div>
         </div>
       `;
     }).join('');
+
+    if (animate) {
+      triggerBarDraw();
+      if (!prefersReducedMotion) {
+        chartEl.querySelectorAll('.bar-val[data-val]').forEach((el) => {
+          const target = parseFloat(el.dataset.val);
+          const decimals = metric === 'psnr' ? 3 : (metric === 'gflops' && target >= 100 ? 1 : 2);
+          const prefix = metric === 'psnr' ? '+' : '';
+          animateNumber(el, target, decimals, prefix, '', 520);
+        });
+      }
+    }
   }
 
   document.querySelectorAll('.tab-pill').forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-pill').forEach((b) => b.classList.remove('active'));
+      document.querySelectorAll('.tab-pill').forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
       btn.classList.add('active');
-      renderBenchmarkChart(btn.getAttribute('data-metric'));
+      btn.setAttribute('aria-selected', 'true');
+      renderBenchmarkChart(btn.getAttribute('data-metric'), true);
     });
   });
 
-  // ==========
-  // Copy BibTeX & Email
-  // ==========
-  async function copyText(text, toastKey) {
+  // ==========================================================================
+  // Copy BibTeX & Email with Icon Swap + Animated Success Checkmark
+  // ==========================================================================
+  async function copyWithFeedback(button, text, toastKey) {
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -454,21 +606,32 @@
       document.execCommand('copy');
       ta.remove();
     }
+
+    button.classList.add('is-copied');
     showToast(I18N[currentLang][toastKey]);
+
+    clearTimeout(button._copyTimer);
+    button._copyTimer = setTimeout(() => {
+      button.classList.remove('is-copied');
+    }, 1800);
   }
 
   document.querySelectorAll('.copy-bib-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const key = btn.getAttribute('data-bib');
-      if (BIBTEX[key]) copyText(BIBTEX[key], 'toast_bib');
+      if (BIBTEX[key]) copyWithFeedback(btn, BIBTEX[key], 'toast_bib');
     });
   });
 
-  document.getElementById('copyEmailBtn').addEventListener('click', () => {
-    copyText('lcrlinares@gmail.com', 'toast_email');
+  document.getElementById('copyEmailBtn').addEventListener('click', (e) => {
+    copyWithFeedback(e.currentTarget, 'lcrlinares@gmail.com', 'toast_email');
   });
 
-  // Init
+  // ==========================================================================
+  // Initial Boot
+  // ==========================================================================
   setSliderPosition(50);
   applyLanguage(currentLang);
+  updateSliderImages();
+  if (prefersReducedMotion) triggerBarDraw();
 })();

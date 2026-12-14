@@ -3,26 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Luis Carlos Rodrigues Linares — AI, Video Processing & Software Engineering</title>
-  <meta name="description" content="Portfolio of Luis Carlos Rodrigues Linares — Control & Automation Engineer (UFPel), Machine Learning Researcher (ViTech / CNPq), and Software Development Intern (Contronic). Deep learning model compression, neural network pruning, and real-time video quality enhancement." />
-  <meta property="og:title" content="Luis Carlos Rodrigues Linares — Portfolio" />
-  <meta property="og:description" content="Machine Learning Researcher & Software Developer specializing in neural network pruning, compressed video quality enhancement, and efficient GPU inference." />
+  <title>Luis Carlos Rodrigues Linares — AI, Video Processing &amp; Software Engineering</title>
+  <meta name="description" content="Luis Carlos Rodrigues Linares — Control &amp; Automation Engineering (UFPel), Machine Learning Researcher (ViTech / CNPq), and Software Development Intern (Contronic). Structured neural network pruning, video quality enhancement, and real-time GPU inference." />
+  <meta name="author" content="Luis Carlos Rodrigues Linares" />
+  <meta name="theme-color" content="#070b14" />
+
+  <!-- Open Graph / LinkedIn / WhatsApp Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://cmakii.github.io/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='28' fill='%2338bdf8'%3ELL%3C/text%3E%3C/svg%3E" />
+  <meta property="og:title" content="Luis Carlos Rodrigues Linares — AI, Video Processing &amp; Software Engineering" />
+  <meta property="og:description" content="4 international IEEE/SBC papers on neural network pruning &amp; video quality enhancement (-68.27% params, +65.8% RTX A6000 FPS, -40.7% energy/frame)." />
+  <meta property="og:image" content="https://cmakii.github.io/assets/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Portfolio of Luis Carlos Rodrigues Linares — Machine Learning Researcher and Software Engineer" />
+
+  <!-- Twitter / X Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Luis Carlos Rodrigues Linares — Portfolio" />
+  <meta name="twitter:description" content="Machine Learning Researcher (ViTech / CNPq) &amp; Software Developer (Contronic). Model compression, VQE, and real-time GPU inference." />
+  <meta name="twitter:image" content="https://cmakii.github.io/assets/og-preview.png" />
+
+  <link rel="canonical" href="https://cmakii.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b14'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%236ea4ff'%3ELL%3C/text%3E%3C/svg%3E" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="bg-glow" aria-hidden="true"></div>
+  <!-- Eased single-hue ambient gradient + organic film grain -->
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Subtle architectural viewer alignment rails -->
+  <div class="alignment-rails" aria-hidden="true">
+    <div class="container rails-inner"></div>
+  </div>
 
   <!-- Navigation -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="Home">
-        <span class="brand-mark">LL</span>
+        <span class="brand-mark mono">LL</span>
         <span class="brand-name">Luis Linares</span>
       </a>
 
@@ -36,99 +60,133 @@
       </nav>
 
       <div class="nav-controls">
-        <button class="pill-btn" id="langToggle" type="button" aria-label="Switch language">
+        <button class="ctrl-btn mono" id="langToggle" type="button" aria-label="Switch language">
           <span class="lang-active">EN</span><span class="sep">/</span><span>PT</span>
         </button>
-        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <button class="ctrl-icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <button class="icon-btn mobile-menu-btn" id="menuToggle" type="button" aria-label="Open menu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <button class="ctrl-icon-btn mobile-menu-btn" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
         </button>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero -->
+    <!-- Asymmetric Hero with Staggered Reveal & 3D Cursor Parallax -->
     <section class="hero">
-      <div class="container">
-        <div class="hero-content">
-          <div class="status-pill">
-            <span class="status-dot"></span>
-            <span data-i18n="hero_status">Open to Machine Learning, Computer Vision &amp; Software Engineering roles</span>
-          </div>
-
+      <div class="container hero-grid">
+        <div class="hero-copy">
           <h1 class="hero-title">
-            Luis Carlos Rodrigues Linares
+            <span class="reveal-mask"><span class="reveal-line r-head-1">Luis Carlos</span></span>
+            <span class="reveal-mask"><span class="reveal-line r-head-2">Rodrigues Linares</span></span>
           </h1>
 
-          <p class="hero-subtitle" data-i18n="hero_subtitle">
-            Control &amp; Automation Engineering (UFPel) · ML Researcher @ ViTech (CNPq) · Software Development Intern @ Contronic
+          <p class="hero-role r-stagger r-delay-1" data-i18n="hero_role">
+            Control &amp; Automation Engineering (UFPel) · ML Researcher at ViTech (CNPq) · Software Development Intern at Contronic
           </p>
 
-          <p class="hero-desc" data-i18n="hero_desc">
-            I design and compress deep neural networks for real-time <strong>Video Quality Enhancement (VQE)</strong>, turning heavy vision architectures into hardware-friendly, energy-efficient models validated through GPU telemetry—alongside building production software systems.
+          <p class="hero-desc r-stagger r-delay-2" data-i18n="hero_desc">
+            I design and compress deep neural networks for real-time <mark class="editorial-hl">Video Quality Enhancement (VQE)</mark>, turning heavy vision architectures into hardware-friendly, energy-efficient models.
           </p>
 
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary" data-i18n="hero_cta_projects">Explore Projects</a>
-            <a href="#publications" class="btn btn-secondary" data-i18n="hero_cta_papers">View 4 Publications</a>
-            <a href="https://github.com/Cmakii" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-              <svg viewBox="0 0 24 24" fill="currentColor" class="btn-icon"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12 24 5.37 18.63 0 12 0z"/></svg>
-              GitHub
+          <p class="hero-availability r-stagger r-delay-3" data-i18n="hero_availability">
+            Currently available for Machine Learning, Computer Vision, and Software Engineering roles.
+          </p>
+
+          <div class="hero-actions r-stagger r-delay-4">
+            <a href="#projects" class="btn-primary-lg">
+              <span data-i18n="hero_cta_projects">Explore Projects</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a href="https://www.linkedin.com/in/luis-carlos-rodrigues-linares-3a2a06290/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-              <svg viewBox="0 0 24 24" fill="currentColor" class="btn-icon"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-              LinkedIn
+            <a href="#publications" class="btn-secondary-lg" data-i18n="hero_cta_papers">4 Publications</a>
+          </div>
+
+          <div class="hero-links r-stagger r-delay-5">
+            <a href="https://github.com/Cmakii" target="_blank" rel="noopener noreferrer" class="text-link">
+              <span>GitHub</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
             </a>
-            <a href="http://lattes.cnpq.br/5493959441711024" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-              Lattes CV
+            <a href="https://www.linkedin.com/in/luis-carlos-rodrigues-linares-3a2a06290/" target="_blank" rel="noopener noreferrer" class="text-link">
+              <span>LinkedIn</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
+            <a href="http://lattes.cnpq.br/5493959441711024" target="_blank" rel="noopener noreferrer" class="text-link">
+              <span>Lattes CV</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
+            <a href="mailto:lcrlinares@gmail.com" class="text-link">
+              <span>Email</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
             </a>
           </div>
         </div>
 
-        <!-- Key Highlights Strip -->
-        <div class="metrics-grid">
-          <div class="metric-card">
-            <span class="metric-value">4</span>
-            <span class="metric-label" data-i18n="metric_papers">International IEEE / SBC Papers</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-value accent-cyan">-68.27%</span>
-            <span class="metric-label" data-i18n="metric_params">Parameters Pruned (STDF)</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-value accent-emerald">+65.8%</span>
-            <span class="metric-label" data-i18n="metric_fps">Real RTX A6000 FPS Gain</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-value accent-emerald">-40.7%</span>
-            <span class="metric-label" data-i18n="metric_energy">Energy Saved per Frame</span>
+        <!-- 3D Cursor Parallax Telemetry Stage -->
+        <div class="hero-stage-wrap r-stagger r-delay-3" id="heroStageWrap">
+          <div class="parallax-card" id="heroParallax">
+            <div class="parallax-layer layer-bg">
+              <div class="stage-header mono">
+                <span>STDF-R3 → TE-STDF</span>
+                <span>RTX A6000 · MFQEv2</span>
+              </div>
+              <div class="stage-preview">
+                <img src="assets/crops/FourPeople_1280x720_600_TE_STDF.png" alt="TE-STDF enhanced video frame sample" class="stage-thumb" />
+                <div class="stage-preview-meta">
+                  <span class="mono stage-tag">IEEE ICECS &amp; SBCCI 2026</span>
+                  <p data-i18n="stage_caption">Dense structured channel pruning preserving U-Net skip connections and deformable offset geometry.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="parallax-layer layer-mid stage-metrics">
+              <div class="stat-tile">
+                <span class="stat-num mono" data-count="4" data-decimals="0">4</span>
+                <span class="stat-lbl" data-i18n="metric_papers">IEEE / SBC Papers</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-num mono accent" data-count="-68.27" data-suffix="%" data-decimals="2">-68.27%</span>
+                <span class="stat-lbl" data-i18n="metric_params">Params Pruned</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-num mono accent" data-count="65.8" data-prefix="+" data-suffix="%" data-decimals="1">+65.8%</span>
+                <span class="stat-lbl" data-i18n="metric_fps">Avg FPS Gain</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-num mono accent" data-count="-40.7" data-suffix="%" data-decimals="1">-40.7%</span>
+                <span class="stat-lbl" data-i18n="metric_energy">Energy / Frame</span>
+              </div>
+            </div>
+
+            <div class="parallax-layer layer-fg stage-float-pill mono">
+              <span>ΔPSNR loss: <strong>-0.06 dB</strong></span>
+              <span class="sep-dot">·</span>
+              <span>GFLOPs: <strong>-66.4%</strong></span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Visual & Benchmark Lab -->
+    <!-- Interactive Visual Quality & Benchmark Lab -->
     <section class="section" id="lab">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow" data-i18n="lab_eyebrow">Interactive Research Demo</span>
-          <h2 class="section-title" data-i18n="lab_title">Visual Quality &amp; Hardware Benchmark Lab</h2>
+        <div class="section-header reveal-group">
+          <h2 class="section-title" data-i18n="lab_title">Visual Quality &amp; Hardware Lab</h2>
           <p class="section-lead" data-i18n="lab_lead">
-            Inspect real frame crops from our published papers on MFQEv2 (HEVC QP37) and explore NVIDIA RTX A6000 telemetry across resolutions.
+            Inspect real frame crops from our published papers on MFQEv2 (HEVC QP37) and explore live-animated NVIDIA RTX A6000 telemetry across five resolutions.
           </p>
         </div>
 
-        <div class="lab-grid">
-          <!-- Interactive Before/After Image Slider -->
-          <div class="card lab-panel">
+        <div class="lab-grid reveal-group">
+          <!-- Interactive Before/After Image Slider with Skeleton Reveal -->
+          <div class="surface lab-panel">
             <div class="panel-top">
               <div>
-                <h3 class="panel-title" data-i18n="slider_title">Before / After Artifact Removal</h3>
-                <p class="panel-sub" data-i18n="slider_sub">Drag the handle to compare HEVC QP37 input against our pruned models.</p>
+                <h3 class="panel-title" data-i18n="slider_title">Artifact Removal Inspector</h3>
+                <p class="panel-sub" data-i18n="slider_sub">Drag across the frame to compare HEVC QP37 input against our pruned models.</p>
               </div>
               <div class="control-group">
                 <label class="sr-only" for="seqSelect">Sequence</label>
@@ -141,19 +199,20 @@
                 <select id="modelSelect" class="select-input">
                   <option value="TE_STDF">TE-STDF (ICECS 2026)</option>
                   <option value="L1_STDF">L1-STDF (SBCCI 2026)</option>
-                  <option value="STDF">Original STDF (Baseline)</option>
+                  <option value="STDF">Original STDF</option>
                   <option value="RAW">Ground Truth (RAW)</option>
                 </select>
               </div>
             </div>
 
-            <div class="compare-stage" id="compareStage" tabindex="0" role="slider" aria-label="Before and after video quality comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-              <img id="imgAfter" src="assets/crops/FourPeople_1280x720_600_TE_STDF.png" alt="Enhanced frame output" class="compare-img" draggable="false" />
+            <div class="compare-stage is-loading" id="compareStage" tabindex="0" role="slider" aria-label="Before and after video quality comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <div class="skeleton-shimmer" aria-hidden="true"></div>
+              <img id="imgAfter" src="assets/crops/FourPeople_1280x720_600_TE_STDF.png" alt="Enhanced video frame output" class="compare-img" draggable="false" />
               <div class="compare-before-wrap" id="beforeWrap">
-                <img id="imgBefore" src="assets/crops/FourPeople_1280x720_600_HEVC.png" alt="HEVC QP37 compressed frame" class="compare-img" draggable="false" />
+                <img id="imgBefore" src="assets/crops/FourPeople_1280x720_600_HEVC.png" alt="HEVC QP37 compressed video frame" class="compare-img" draggable="false" />
               </div>
-              <span class="compare-badge badge-left">HEVC (QP37)</span>
-              <span class="compare-badge badge-right" id="afterLabel">TE-STDF</span>
+              <span class="compare-badge badge-left mono">HEVC QP37</span>
+              <span class="compare-badge badge-right mono" id="afterLabel">TE-STDF</span>
               <div class="compare-divider" id="compareDivider">
                 <div class="compare-knob" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 6 3 12 9 18"/><polyline points="15 6 21 12 15 18"/></svg>
@@ -162,22 +221,22 @@
             </div>
 
             <div class="panel-footnote mono" id="sliderCaption">
-              MFQEv2 · HEVC HM 16.5 LDP QP37 · TE-STDF retains +0.716 dB ΔPSNR with 68.27% fewer parameters.
+              MFQEv2 · HEVC QP37 · TE-STDF retains +0.716 dB ΔPSNR with 68.27% fewer parameters.
             </div>
           </div>
 
-          <!-- Interactive Benchmark Explorer -->
-          <div class="card lab-panel">
+          <!-- Animated Telemetry Benchmark Explorer -->
+          <div class="surface lab-panel">
             <div class="panel-top">
               <div>
                 <h3 class="panel-title" data-i18n="bench_title">RTX A6000 Telemetry &amp; Quality</h3>
                 <p class="panel-sub" data-i18n="bench_sub">Published results comparing Original STDF, L1-STDF, and TE-STDF.</p>
               </div>
               <div class="tab-pills" role="tablist" aria-label="Benchmark metric selector">
-                <button class="tab-pill active" data-metric="fps" type="button">FPS</button>
-                <button class="tab-pill" data-metric="energy" type="button" data-i18n="tab_energy">Energy (J)</button>
-                <button class="tab-pill" data-metric="gflops" type="button">GFLOPs</button>
-                <button class="tab-pill" data-metric="psnr" type="button">ΔPSNR</button>
+                <button class="tab-pill active" data-metric="fps" type="button" role="tab" aria-selected="true">FPS</button>
+                <button class="tab-pill" data-metric="energy" type="button" role="tab" aria-selected="false" data-i18n="tab_energy">Energy (J)</button>
+                <button class="tab-pill" data-metric="gflops" type="button" role="tab" aria-selected="false">GFLOPs</button>
+                <button class="tab-pill" data-metric="psnr" type="button" role="tab" aria-selected="false">ΔPSNR</button>
               </div>
             </div>
 
@@ -190,7 +249,7 @@
             <div class="chart-container" id="benchChart" aria-live="polite"></div>
 
             <div class="panel-footnote mono" id="benchSummary">
-              Average FPS speedup on NVIDIA RTX A6000: +65.8% (L1-STDF) and +64.1% (TE-STDF).
+              NVIDIA RTX A6000 throughput: +65.8% avg FPS (L1-STDF) and +64.1% avg FPS (TE-STDF).
             </div>
           </div>
         </div>
@@ -200,17 +259,18 @@
     <!-- Featured Projects -->
     <section class="section" id="projects">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow" data-i18n="proj_eyebrow">Engineering &amp; Research Work</span>
-          <h2 class="section-title" data-i18n="proj_title">Featured Projects</h2>
+        <div class="section-header reveal-group">
+          <h2 class="section-title" data-i18n="proj_title">Selected Projects</h2>
+          <p class="section-lead" data-i18n="proj_lead">
+            Open-source PyTorch implementations, hardware telemetry tooling, and model compression studies backed by peer-reviewed results.
+          </p>
         </div>
 
-        <div class="projects-grid">
-          <!-- TE-STDF -->
-          <article class="card project-card">
+        <div class="projects-grid reveal-group">
+          <article class="surface project-card tilt-card">
             <div class="project-top">
-              <span class="venue-tag tag-cyan">IEEE ICECS 2026</span>
-              <a href="https://github.com/Cmakii/TE-STDF" target="_blank" rel="noopener noreferrer" class="project-ext" aria-label="TE-STDF GitHub Repository">
+              <span class="venue-pill mono">IEEE ICECS 2026</span>
+              <a href="https://github.com/Cmakii/TE-STDF" target="_blank" rel="noopener noreferrer" class="learn-link">
                 <span>GitHub</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
               </a>
@@ -233,13 +293,15 @@
             </div>
           </article>
 
-          <!-- L1-STDF -->
-          <article class="card project-card">
+          <article class="surface project-card tilt-card">
             <div class="project-top">
-              <span class="venue-tag tag-emerald">SBCCI 2026</span>
+              <span class="venue-pill mono">SBCCI 2026</span>
               <div class="project-links">
-                <a href="https://doi.org/10.1109/SBCCI69725.2026.11706741" target="_blank" rel="noopener noreferrer" class="project-ext">DOI</a>
-                <a href="https://github.com/Cmakii/L1-STDF" target="_blank" rel="noopener noreferrer" class="project-ext">
+                <a href="https://doi.org/10.1109/SBCCI69725.2026.11706741" target="_blank" rel="noopener noreferrer" class="learn-link">
+                  <span>DOI</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                </a>
+                <a href="https://github.com/Cmakii/L1-STDF" target="_blank" rel="noopener noreferrer" class="learn-link">
                   <span>GitHub</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
                 </a>
@@ -263,18 +325,17 @@
             </div>
           </article>
 
-          <!-- GPU Telemetry -->
-          <article class="card project-card">
+          <article class="surface project-card tilt-card">
             <div class="project-top">
-              <span class="venue-tag tag-purple">Green AI · Profiling</span>
+              <span class="venue-pill mono">Green AI · Profiling</span>
             </div>
             <h3 class="project-title" data-i18n="proj_nvml_title">GPU Hardware Telemetry &amp; Inference Profiling</h3>
             <p class="project-desc" data-i18n="proj_nvml_desc">
-              Automated NVIDIA NVML benchmarking suite built to isolate system I/O overhead via direct VRAM injection and strict CPU-GPU synchronization. Monitors real-time FPS, Joules per frame, SM clock, and power draw to diagnose GPU starvation and memory fragmentation.
+              Automated NVIDIA NVML benchmarking suite isolating system I/O overhead via direct VRAM injection and strict CPU-GPU synchronization. Tracks real-time FPS, Joules per frame, SM clock, and power draw to expose GPU starvation and memory fragmentation.
             </p>
             <div class="project-stats mono">
-              <span>NVIDIA RTX A6000</span>
-              <span>5 Resolutions (240p–1600p)</span>
+              <span>RTX A6000</span>
+              <span>240p – 1600p</span>
               <span>J/frame Telemetry</span>
             </div>
             <div class="tag-row">
@@ -285,14 +346,13 @@
             </div>
           </article>
 
-          <!-- LC-STDF & Power BI -->
-          <article class="card project-card">
+          <article class="surface project-card tilt-card">
             <div class="project-top">
-              <span class="venue-tag tag-amber">IEEE LASCAS 2026</span>
+              <span class="venue-pill mono">IEEE LASCAS 2026</span>
             </div>
             <h3 class="project-title" data-i18n="proj_lc_title">LC-STDF &amp; Interactive Benchmark Analytics</h3>
             <p class="project-desc" data-i18n="proj_lc_desc">
-              Explored semi-structured Filter-in-Filter (stripe-wise) pruning with a two-stage Bayesian Optimization + Binary Search pipeline for sparsity hyperparameter selection, paired with interactive Power BI dashboards to compare physical throughput and video fidelity.
+              Investigated semi-structured Filter-in-Filter (stripe-wise) pruning with a two-stage Bayesian Optimization and Binary Search pipeline for sparsity selection, paired with interactive Power BI dashboards comparing physical throughput and visual fidelity.
             </p>
             <div class="project-stats mono">
               <span>-56.8% Params</span>
@@ -307,73 +367,110 @@
             </div>
           </article>
         </div>
+
+        <!-- Editorial Pull Quote with Hanging Punctuation -->
+        <blockquote class="pull-quote reveal-group">
+          <p data-i18n="pull_quote">“Theoretical GFLOPs reductions only matter when dense channel geometry translates into measurable GPU throughput and lower Joules per frame.”</p>
+          <footer class="mono" data-i18n="pull_quote_src">Core thesis across L1-STDF (SBCCI 2026) &amp; TE-STDF (IEEE ICECS 2026)</footer>
+        </blockquote>
       </div>
     </section>
 
-    <!-- Publications -->
+    <!-- Publications with Card Stack Hover & Animated Copy Checkmark -->
     <section class="section" id="publications">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow" data-i18n="pub_eyebrow">Peer-Reviewed Research</span>
+        <div class="section-header reveal-group">
           <h2 class="section-title" data-i18n="pub_title">Publications</h2>
           <p class="section-lead" data-i18n="pub_lead">
-            4 international conference papers published at IEEE and SBC venues (3 as first author), developed at ViTech (UFPel) in collaboration with EIDOS Lab (University of Turin).
+            4 peer-reviewed international conference papers at IEEE and SBC venues (3 as first author), developed at ViTech (UFPel) in collaboration with EIDOS Lab (University of Turin).
           </p>
         </div>
 
-        <div class="pub-list">
-          <article class="card pub-card">
-            <div class="pub-meta">
-              <span class="venue-tag tag-cyan">IEEE ICECS 2026</span>
-              <span class="pub-role" data-i18n="first_author">First Author</span>
+        <div class="pub-stack reveal-group">
+          <article class="surface pub-row">
+            <div class="pub-main">
+              <div class="pub-meta">
+                <span class="venue-pill mono">IEEE ICECS 2026</span>
+                <span class="pub-role" data-i18n="first_author">First Author</span>
+              </div>
+              <h3 class="pub-title">TE-STDF: Gradient-Guided Structural Pruning for Lightweight Video Enhancement</h3>
+              <p class="pub-authors"><strong>Luis Carlos Linares</strong>, Gilberto Kreisler, Daniel Palomino, Bruno Zatt, Attilio Fiandrotti, and Guilherme Corrêa</p>
+              <p class="pub-venue">2026 IEEE 33rd International Conference on Electronics, Circuits and Systems (ICECS)</p>
             </div>
-            <h3 class="pub-title">TE-STDF: Gradient-Guided Structural Pruning for Lightweight Video Enhancement</h3>
-            <p class="pub-authors"><strong>Luis Carlos Linares</strong>, Gilberto Kreisler, Daniel Palomino, Bruno Zatt, Attilio Fiandrotti, and Guilherme Corrêa</p>
-            <p class="pub-venue">2026 IEEE 33rd International Conference on Electronics, Circuits and Systems (ICECS)</p>
             <div class="pub-actions">
-              <a href="https://github.com/Cmakii/TE-STDF" target="_blank" rel="noopener noreferrer" class="small-btn">Code</a>
-              <button class="small-btn copy-bib-btn" type="button" data-bib="testdf" data-i18n="copy_bib">Copy BibTeX</button>
+              <a href="https://github.com/Cmakii/TE-STDF" target="_blank" rel="noopener noreferrer" class="action-chip mono">Code</a>
+              <button class="action-chip copy-bib-btn mono" type="button" data-bib="testdf">
+                <span class="icon-swap" aria-hidden="true">
+                  <svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path class="check-path" d="M5 13l4 4L19 7"/></svg>
+                </span>
+                <span class="chip-label" data-i18n="copy_bib">BibTeX</span>
+              </button>
             </div>
           </article>
 
-          <article class="card pub-card">
-            <div class="pub-meta">
-              <span class="venue-tag tag-emerald">SBCCI 2026</span>
-              <span class="pub-role" data-i18n="first_author">First Author</span>
+          <article class="surface pub-row">
+            <div class="pub-main">
+              <div class="pub-meta">
+                <span class="venue-pill mono">SBCCI 2026</span>
+                <span class="pub-role" data-i18n="first_author">First Author</span>
+              </div>
+              <h3 class="pub-title">L1-STDF: L1-Norm Based Filter Pruning for Efficient Compressed Video Quality Enhancement</h3>
+              <p class="pub-authors"><strong>Luis Carlos Linares</strong>, Gilberto Kreisler, Daniel Palomino, Bruno Zatt, Attilio Fiandrotti, and Guilherme Corrêa</p>
+              <p class="pub-venue">2026 39th SBC/SBMicro/IEEE Symposium on Integrated Circuits and Systems Design (SBCCI)</p>
             </div>
-            <h3 class="pub-title">L1-STDF: L1-Norm Based Filter Pruning for Efficient Compressed Video Quality Enhancement</h3>
-            <p class="pub-authors"><strong>Luis Carlos Linares</strong>, Gilberto Kreisler, Daniel Palomino, Bruno Zatt, Attilio Fiandrotti, and Guilherme Corrêa</p>
-            <p class="pub-venue">2026 39th SBC/SBMicro/IEEE Symposium on Integrated Circuits and Systems Design (SBCCI)</p>
             <div class="pub-actions">
-              <a href="https://doi.org/10.1109/SBCCI69725.2026.11706741" target="_blank" rel="noopener noreferrer" class="small-btn">IEEE DOI</a>
-              <a href="https://github.com/Cmakii/L1-STDF" target="_blank" rel="noopener noreferrer" class="small-btn">Code</a>
-              <button class="small-btn copy-bib-btn" type="button" data-bib="l1stdf" data-i18n="copy_bib">Copy BibTeX</button>
+              <a href="https://doi.org/10.1109/SBCCI69725.2026.11706741" target="_blank" rel="noopener noreferrer" class="action-chip mono">IEEE DOI</a>
+              <a href="https://github.com/Cmakii/L1-STDF" target="_blank" rel="noopener noreferrer" class="action-chip mono">Code</a>
+              <button class="action-chip copy-bib-btn mono" type="button" data-bib="l1stdf">
+                <span class="icon-swap" aria-hidden="true">
+                  <svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path class="check-path" d="M5 13l4 4L19 7"/></svg>
+                </span>
+                <span class="chip-label" data-i18n="copy_bib">BibTeX</span>
+              </button>
             </div>
           </article>
 
-          <article class="card pub-card">
-            <div class="pub-meta">
-              <span class="venue-tag tag-amber">IEEE LASCAS 2026</span>
-              <span class="pub-role" data-i18n="co_author">Co-Author</span>
+          <article class="surface pub-row">
+            <div class="pub-main">
+              <div class="pub-meta">
+                <span class="venue-pill mono">IEEE LASCAS 2026</span>
+                <span class="pub-role" data-i18n="co_author">Co-Author</span>
+              </div>
+              <h3 class="pub-title">Low-Complexity Spatio-Temporal Deformable Fusion for Compressed Video Quality Enhancement</h3>
+              <p class="pub-authors">Gilberto Kreisler, <strong>Luis Carlos Linares</strong>, Daniel Palomino, Bruno Zatt, Attilio Fiandrotti, and Guilherme Corrêa</p>
+              <p class="pub-venue">2026 IEEE 17th Latin American Symposium on Circuits and Systems (LASCAS), pp. 1–5</p>
             </div>
-            <h3 class="pub-title">Low-Complexity Spatio-Temporal Deformable Fusion for Compressed Video Quality Enhancement</h3>
-            <p class="pub-authors">Gilberto Kreisler, <strong>Luis Carlos Linares</strong>, Daniel Palomino, Bruno Zatt, Attilio Fiandrotti, and Guilherme Corrêa</p>
-            <p class="pub-venue">2026 IEEE 17th Latin American Symposium on Circuits and Systems (LASCAS), pp. 1–5</p>
             <div class="pub-actions">
-              <button class="small-btn copy-bib-btn" type="button" data-bib="lcstdf" data-i18n="copy_bib">Copy BibTeX</button>
+              <button class="action-chip copy-bib-btn mono" type="button" data-bib="lcstdf">
+                <span class="icon-swap" aria-hidden="true">
+                  <svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path class="check-path" d="M5 13l4 4L19 7"/></svg>
+                </span>
+                <span class="chip-label" data-i18n="copy_bib">BibTeX</span>
+              </button>
             </div>
           </article>
 
-          <article class="card pub-card">
-            <div class="pub-meta">
-              <span class="venue-tag tag-purple">IEEE LASCAS 2025</span>
-              <span class="pub-role" data-i18n="first_author">First Author</span>
+          <article class="surface pub-row">
+            <div class="pub-main">
+              <div class="pub-meta">
+                <span class="venue-pill mono">IEEE LASCAS 2025</span>
+                <span class="pub-role" data-i18n="first_author">First Author</span>
+              </div>
+              <h3 class="pub-title">Evaluation of Coarse-to-Fine Spatio-Temporal Information Fusion (CF-STIF) Network</h3>
+              <p class="pub-authors"><strong>Luis Carlos Rodrigues Linares</strong>, Gilberto Kreisler, Daniel Palomino, Guilherme Corrêa, and Bruno Zatt</p>
+              <p class="pub-venue">2025 IEEE 16th Latin American Symposium on Circuits and Systems (LASCAS)</p>
             </div>
-            <h3 class="pub-title">Evaluation of Coarse-to-Fine Spatio-Temporal Information Fusion (CF-STIF) Network</h3>
-            <p class="pub-authors"><strong>Luis Carlos Rodrigues Linares</strong>, Gilberto Kreisler, Daniel Palomino, Guilherme Corrêa, and Bruno Zatt</p>
-            <p class="pub-venue">2025 IEEE 16th Latin American Symposium on Circuits and Systems (LASCAS)</p>
             <div class="pub-actions">
-              <button class="small-btn copy-bib-btn" type="button" data-bib="cfstif" data-i18n="copy_bib">Copy BibTeX</button>
+              <button class="action-chip copy-bib-btn mono" type="button" data-bib="cfstif">
+                <span class="icon-swap" aria-hidden="true">
+                  <svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path class="check-path" d="M5 13l4 4L19 7"/></svg>
+                </span>
+                <span class="chip-label" data-i18n="copy_bib">BibTeX</span>
+              </button>
             </div>
           </article>
         </div>
@@ -383,106 +480,89 @@
     <!-- Experience & Education -->
     <section class="section" id="experience">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow" data-i18n="exp_eyebrow">Background</span>
+        <div class="section-header reveal-group">
           <h2 class="section-title" data-i18n="exp_title">Experience &amp; Education</h2>
         </div>
 
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="card timeline-card">
-              <div class="timeline-head">
-                <div>
-                  <h3 data-i18n="exp_contronic_role">Software Development Intern</h3>
-                  <p class="timeline-org">Contronic Sistemas Automáticos Ltda. · Pelotas, RS, Brazil</p>
-                </div>
-                <span class="timeline-date mono" data-i18n="exp_contronic_date">Aug 2026 – Present</span>
-              </div>
-              <ul class="timeline-bullets">
+        <div class="exp-list reveal-group">
+          <article class="exp-row">
+            <div class="exp-date mono" data-i18n="exp_contronic_date">Aug 2026 – Present</div>
+            <div class="exp-body">
+              <h3 data-i18n="exp_contronic_role">Software Development Intern</h3>
+              <p class="exp-org">Contronic Sistemas Automáticos Ltda. · Pelotas, RS, Brazil</p>
+              <ul class="exp-bullets">
                 <li data-i18n="exp_contronic_b1">Developing and maintaining software applications and computational information systems in an industrial automation environment.</li>
                 <li data-i18n="exp_contronic_b2">Supporting IT infrastructure, internal tooling, and cross-functional engineering workflows.</li>
               </ul>
             </div>
-          </div>
+          </article>
 
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="card timeline-card">
-              <div class="timeline-head">
-                <div>
-                  <h3 data-i18n="exp_vitech_role">Undergraduate Researcher — Machine Learning (CNPq Scholar)</h3>
-                  <p class="timeline-org">Video Technology Research Group (ViTech), UFPel · Pelotas, RS, Brazil</p>
-                </div>
-                <span class="timeline-date mono" data-i18n="exp_vitech_date">Aug 2023 – Present</span>
-              </div>
-              <ul class="timeline-bullets">
+          <article class="exp-row">
+            <div class="exp-date mono" data-i18n="exp_vitech_date">Aug 2023 – Present</div>
+            <div class="exp-body">
+              <h3 data-i18n="exp_vitech_role">Undergraduate Researcher — Machine Learning (CNPq Scholar)</h3>
+              <p class="exp-org">Video Technology Research Group (ViTech), UFPel · Pelotas, RS, Brazil</p>
+              <ul class="exp-bullets">
                 <li data-i18n="exp_vitech_b1">Designed, trained, and evaluated deep learning CNN architectures (STDF, CF-STIF) for HEVC compressed video quality enhancement.</li>
                 <li data-i18n="exp_vitech_b2">Implemented structured and semi-structured neural network pruning pipelines (L1-norm, first-order Taylor expansion, stripe-wise pruning) reducing parameters by 68.27% and GFLOPs by 66.4%.</li>
                 <li data-i18n="exp_vitech_b3">Built GPU hardware profiling and NVML energy telemetry pipelines, authoring 4 international IEEE/SBC publications in partnership with EIDOS Lab (University of Turin).</li>
               </ul>
             </div>
-          </div>
+          </article>
 
-          <div class="timeline-item">
-            <div class="timeline-dot dot-edu"></div>
-            <div class="card timeline-card">
-              <div class="timeline-head">
-                <div>
-                  <h3 data-i18n="edu_degree">B.S. in Control and Automation Engineering</h3>
-                  <p class="timeline-org">Federal University of Pelotas (UFPel) · Pelotas, RS, Brazil</p>
-                </div>
-                <span class="timeline-date mono">Jun 2021 – Dec 2026</span>
-              </div>
-              <ul class="timeline-bullets">
+          <article class="exp-row">
+            <div class="exp-date mono">Jun 2021 – Dec 2026</div>
+            <div class="exp-body">
+              <h3 data-i18n="edu_degree">B.S. in Control and Automation Engineering</h3>
+              <p class="exp-org">Federal University of Pelotas (UFPel) · Pelotas, RS, Brazil</p>
+              <ul class="exp-bullets">
                 <li data-i18n="edu_gpa"><strong>GPA:</strong> 8.4 / 10.0 · Scientific Initiation Scholarship supported by CNPq.</li>
                 <li data-i18n="edu_extra">Complementary coursework in Intellectual Property for Tech-Based Businesses (INPI, 107h) and Signal Processing / AI research seminars.</li>
               </ul>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Technical Skills -->
+    <!-- Technical Skills & Languages (Clean Typographic Index — No Boxed Cages) -->
     <section class="section" id="skills">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow" data-i18n="skills_eyebrow">Capabilities</span>
+        <div class="section-header reveal-group">
           <h2 class="section-title" data-i18n="skills_title">Technical Skills &amp; Languages</h2>
         </div>
 
-        <div class="skills-grid">
-          <div class="card skill-group">
-            <h3 data-i18n="skill_cat_ai">Deep Learning &amp; Computer Vision</h3>
+        <div class="skills-index reveal-group">
+          <div class="skill-col">
+            <h3 data-i18n="skill_cat_ai">Deep Learning &amp; Vision</h3>
             <div class="tag-row">
               <span class="tech-tag">PyTorch</span>
               <span class="tech-tag">TensorFlow</span>
               <span class="tech-tag">CNNs</span>
-              <span class="tech-tag">Deformable Convolutions (DCNv2)</span>
-              <span class="tech-tag">Video Quality Enhancement (VQE)</span>
-              <span class="tech-tag">HEVC Video Coding</span>
+              <span class="tech-tag">Deformable Convolutions</span>
+              <span class="tech-tag">Video Quality Enhancement</span>
+              <span class="tech-tag">HEVC Coding</span>
               <span class="tech-tag">OpenCV</span>
               <span class="tech-tag">scikit-image</span>
-              <span class="tech-tag">LPIPS / PSNR / SSIM</span>
+              <span class="tech-tag">PSNR / SSIM / LPIPS</span>
             </div>
           </div>
 
-          <div class="card skill-group">
-            <h3 data-i18n="skill_cat_opt">Model Compression &amp; GPU Systems</h3>
+          <div class="skill-col">
+            <h3 data-i18n="skill_cat_opt">Compression &amp; GPU Systems</h3>
             <div class="tag-row">
-              <span class="tech-tag">Structured Pruning (L1 / Taylor)</span>
+              <span class="tech-tag">Structured Pruning</span>
               <span class="tech-tag">Torch-Pruning</span>
-              <span class="tech-tag">NVIDIA NVML Telemetry</span>
+              <span class="tech-tag">NVIDIA NVML</span>
               <span class="tech-tag">GPU Profiling</span>
-              <span class="tech-tag">Green AI / Energy Efficiency</span>
+              <span class="tech-tag">Green AI</span>
               <span class="tech-tag">Bayesian Optimization</span>
-              <span class="tech-tag">MLOps &amp; Experiment Tracking</span>
+              <span class="tech-tag">MLOps</span>
               <span class="tech-tag">LMDB</span>
             </div>
           </div>
 
-          <div class="card skill-group">
+          <div class="skill-col">
             <h3 data-i18n="skill_cat_sw">Programming &amp; Tools</h3>
             <div class="tag-row">
               <span class="tech-tag">Python</span>
@@ -494,26 +574,26 @@
               <span class="tech-tag">Linux</span>
               <span class="tech-tag">Conda</span>
               <span class="tech-tag">Trello</span>
-              <span class="tech-tag">Technical &amp; Scientific Writing</span>
+              <span class="tech-tag">Scientific Writing</span>
             </div>
           </div>
 
-          <div class="card skill-group">
+          <div class="skill-col">
             <h3 data-i18n="skill_cat_lang">Languages</h3>
-            <div class="lang-bars">
-              <div class="lang-row">
-                <span data-i18n="lang_pt">Portuguese</span>
-                <span class="mono lang-level" data-i18n="lvl_native">Native</span>
+            <dl class="lang-list">
+              <div class="lang-item">
+                <dt data-i18n="lang_pt">Portuguese</dt>
+                <dd class="mono" data-i18n="lvl_native">Native</dd>
               </div>
-              <div class="lang-row">
-                <span data-i18n="lang_en">English</span>
-                <span class="mono lang-level" data-i18n="lvl_fluent">Advanced / Fluent</span>
+              <div class="lang-item">
+                <dt data-i18n="lang_en">English</dt>
+                <dd class="mono" data-i18n="lvl_fluent">Advanced / Fluent</dd>
               </div>
-              <div class="lang-row">
-                <span data-i18n="lang_es">Spanish</span>
-                <span class="mono lang-level" data-i18n="lvl_inter">Intermediate</span>
+              <div class="lang-item">
+                <dt data-i18n="lang_es">Spanish</dt>
+                <dd class="mono" data-i18n="lvl_inter">Intermediate</dd>
               </div>
-            </div>
+            </dl>
           </div>
         </div>
       </div>
@@ -522,19 +602,39 @@
     <!-- Contact -->
     <section class="section contact-section" id="contact">
       <div class="container">
-        <div class="card contact-card">
-          <span class="section-eyebrow" data-i18n="contact_eyebrow">Get in Touch</span>
-          <h2 class="section-title" data-i18n="contact_title">Let's build efficient AI &amp; software together</h2>
+        <div class="surface contact-panel reveal-group">
+          <h2 class="contact-title" data-i18n="contact_title">Let's build efficient AI &amp; software together</h2>
           <p class="contact-desc" data-i18n="contact_desc">
-            Currently seeking opportunities in Machine Learning Engineering, Computer Vision, Video Processing, and Software Development. Feel free to reach out via email or LinkedIn.
+            Open to opportunities in Machine Learning Engineering, Computer Vision, Video Processing, and Software Development. Reach out directly by email or LinkedIn.
           </p>
 
           <div class="contact-actions">
-            <a href="mailto:lcrlinares@gmail.com" class="btn btn-primary">lcrlinares@gmail.com</a>
-            <button class="btn btn-secondary" id="copyEmailBtn" type="button" data-i18n="copy_email">Copy Email</button>
-            <a href="https://www.linkedin.com/in/luis-carlos-rodrigues-linares-3a2a06290/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn</a>
-            <a href="https://github.com/Cmakii" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub</a>
-            <a href="http://lattes.cnpq.br/5493959441711024" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Lattes CV</a>
+            <a href="mailto:lcrlinares@gmail.com" class="btn-primary-lg">
+              <span>lcrlinares@gmail.com</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button class="btn-secondary-lg" id="copyEmailBtn" type="button">
+              <span class="icon-swap" aria-hidden="true">
+                <svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path class="check-path" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span data-i18n="copy_email">Copy Email</span>
+            </button>
+          </div>
+
+          <div class="contact-links">
+            <a href="https://www.linkedin.com/in/luis-carlos-rodrigues-linares-3a2a06290/" target="_blank" rel="noopener noreferrer" class="text-link">
+              <span>LinkedIn</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
+            <a href="https://github.com/Cmakii" target="_blank" rel="noopener noreferrer" class="text-link">
+              <span>GitHub</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
+            <a href="http://lattes.cnpq.br/5493959441711024" target="_blank" rel="noopener noreferrer" class="text-link">
+              <span>Lattes CV</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
           </div>
         </div>
       </div>
